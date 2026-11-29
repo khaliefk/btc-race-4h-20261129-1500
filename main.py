@@ -9,7 +9,10 @@ the 1-minute closes of cbBTC:
   profit, a -100 bps stop, and a -100 bps trailing stop from the best close
   since entry.
 - Scalp: while EMA(8) of the closes sits above EMA(13), buy $100 at a time
-  and exit on a -7 bps trailing stop from the best close since entry. The
+  and exit on a -4 bps trailing stop from the best close since entry. The
+  tight trail turns positions over fast — a scalp rides only until the first
+  small pullback, then buys again on the next bar while the trend lasts, which
+  is what the race's 20-trade guardrail needs. The
   scalp is small because a full-size round trip costs about 26 bps in fees,
   slippage and pool impact, while $100 costs about 15 bps; the scalp only has
   to catch the drift that follows an EMA cross. If a swing signal fires while
@@ -42,7 +45,7 @@ SWING_TRAIL_BPS = 100
 SCALP_FAST = 8
 SCALP_SLOW = 13
 SCALP_NOTIONAL = 100_000_000  # 100 USDC in quote units
-SCALP_TRAIL_BPS = 7
+SCALP_TRAIL_BPS = 4
 
 RSI_BARS = 14
 MAX_SLIPPAGE_BPS = 100
